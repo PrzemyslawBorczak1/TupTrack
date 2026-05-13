@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TupTrack.UI.Pages.RecordingDetailsPage"
+             x:Class="TupTrack.UI.Pages.RecordingDetailsPage.RecordingDetailsPage"
+             Title="Recording details"
+             Appearing="OnAppearance">
+
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="6"
+                             Margin="24,12">
+            <local:RoomTimelineView RoomTimestamps="{Binding RoomTimestamps}"
+                                    EndTime="{Binding EndRecording}"
+                                    HeightRequest="28" />
+            <local:TupStateTimelineView TupStates="{Binding TupStates}"
+                                        EndTime="{Binding EndRecording}"
+                                        HeightRequest="28" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="18">
+                <Label Text="Rooms"
+                       FontAttributes="Bold"
+                       FontSize="20" />
+
+                <CollectionView ItemsSource="{Binding RoomTimestamps}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding RoomName}" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label Text="Tup states"
+                       FontAttributes="Bold"
+                       FontSize="20" />
+
+                <CollectionView ItemsSource="{Binding TupStates}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding State}" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+
+                <Label Text="Note"
+                       FontAttributes="Bold"
+                       FontSize="20" />
+
+                <Label Text="{Binding Note}" />
+
+
+                <Label Text="DeviceSpec"
+                       FontAttributes="Bold"
+                       FontSize="20" />
+
+                <Label Text="{Binding DeviceSpec}" />
+
+
+                <Label Text="GroupName"
+                       FontAttributes="Bold"
+                       FontSize="20" />
+
+                <Label Text="{Binding GroupName}" />
+
+                <Label Text="Sensor graphs"
+                       FontAttributes="Bold"
+                       FontSize="20" />
+
+                <CollectionView ItemsSource="{Binding SensorSeries}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Name}"
+                                       FontAttributes="Bold" />
+                                <local:GraphView Readings="{Binding Readings}"
+                                                 HeightRequest="160" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

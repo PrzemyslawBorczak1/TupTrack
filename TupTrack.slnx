@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TupTrack.Domain/TupTrack.Domain.csproj" />
+    <Project Path="src/TupTrack.Infrastructure/TupTrack.Infrastructure.csproj" />
+    <Project Path="src/TupTrack.SensorServices/TupTrack.SensorServices.csproj" />
+    <Project Path="src/TupTrack.UI/TupTrack.UI.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
+    <Project Path="src/TupTrack.UseCases/TupTrack.UseCases.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TupTrack.Tests/TupTrack.Tests.csproj" />
+  </Folder>
+</Solution>

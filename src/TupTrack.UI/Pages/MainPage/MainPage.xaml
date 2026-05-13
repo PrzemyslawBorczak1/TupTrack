@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TupTrack.UI.Pages.MainPage.MainPage" 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="Black"
+    Shell.NavBarIsVisible="False"
+    
+    xmlns:components="clr-namespace:TupTrack.UI.Pages.MainPage"
+    Appearing="OnAppearance"
+    
+    >
+
+    <ContentPage.Resources>
+        <Color x:Key="SurfaceBrown">#3D3226</Color>
+        <Color x:Key="TextWhite">White</Color>
+
+        <Style x:Key="MatrixButtonStyle" TargetType="Button">
+            <Setter Property="TextColor" Value="{StaticResource TextWhite}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="25" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HeightRequest" Value="62" />
+            <Setter Property="BorderWidth" Value="0" />
+        </Style>
+
+        <Style x:Key="RoomButtonStyle" TargetType="Button" BasedOn="{StaticResource MatrixButtonStyle}">
+            <Setter Property="BackgroundColor" Value="{StaticResource SurfaceBrown}" />
+        </Style>
+
+    </ContentPage.Resources>
+    
+    
+
+    <Grid
+        Padding="24,0,24,0"
+        RowDefinitions="Auto,76,Auto,Auto,Auto,*"
+        RowSpacing="10">
+
+        <!-- Stop Recording -->
+        <Button
+            x:Name="StopRecordingButton"
+            Grid.Row="0"
+            WidthRequest="56"
+            HeightRequest="56"
+            CornerRadius="28"
+            BackgroundColor="#FF1919"
+            HorizontalOptions="End"
+            
+            Command="{Binding StopRecordingCommand}" 
+            IsVisible="{Binding IsRecording}" />
+    
+        <!-- Start Recording Button with info -->
+        <Grid Grid.Row="1" HeightRequest="76">
+            <Button
+                x:Name="StartRecordingButton"
+                Text="Start Recording"
+                HorizontalOptions="Center"
+                WidthRequest="290"
+                HeightRequest="76"
+                CornerRadius="38"
+                FontAttributes="Bold"
+                FontSize="40"
+                TextColor="{StaticResource TextWhite}"
+                BackgroundColor="#31C95E"
+                Command="{Binding StartRecordingCommand}" 
+                
+                IsVisible="{Binding IsNotRecording}"/>
+        </Grid>
+
+
+        <!-- Buttons Grid -->
+        <components:EventButtonsGrid Grid.Row="2" />
+
+        <components:MetaDataButtons Grid.Row ="3"/>
+
+        <VerticalStackLayout Grid.Row="4" Spacing="2">
+            <Label Text="Tup states" TextColor="White" FontAttributes="Bold" FontSize="14" />
+            <CollectionView ItemsSource="{Binding ChosenTupStates}" HeightRequest="45">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding State}" TextColor="White" FontSize="12" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Rooms" TextColor="White" FontAttributes="Bold" FontSize="14" />
+            <CollectionView ItemsSource="{Binding ChosenRooms}" HeightRequest="45">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding RoomName}" TextColor="White" FontSize="12" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+    </Grid>   
+</ContentPage>

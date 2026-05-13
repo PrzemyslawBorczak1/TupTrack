@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="TupTrack.UI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:mainPage="clr-namespace:TupTrack.UI.Pages.MainPage"
+    xmlns:statistics="clr-namespace:TupTrack.UI.Pages.StatisticsPage"
+    Title="TupTrack.UI">
+
+    <TabBar>
+        <Tab Title="Home" >
+            <ShellContent
+            ContentTemplate="{DataTemplate mainPage:MainPage}"
+            Route="MainPage" />
+        </Tab>
+
+        <Tab Title="Statistics">
+            <ShellContent
+            ContentTemplate="{DataTemplate statistics:StatisticsPage}"
+            Route="StatisticsPage" />
+        </Tab>
+    </TabBar>
+
+</Shell>
